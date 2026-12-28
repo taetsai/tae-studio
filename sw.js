@@ -1,5 +1,5 @@
 // Tae. Studio service worker — offline cache
-const V='tae-3f4be231';
+const V='tae-b1c69577';
 const ASSETS=['./','index.html','manifest.webmanifest','luts.json','luts.bin','demo.jpg','logo.png','apple-touch-icon.png','icon-512.png','favicon.png','shutter.mp3','fonts/ChenYuluoyan-2.0-Thin.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(ASSETS).catch(()=>{})))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
